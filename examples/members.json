@@ -1,0 +1,74 @@
+[
+  {
+    "season": "winter",
+    "player": "A",
+    "club": "Cedar",
+    "entered": 100,
+    "due": 150,
+    "max_fee": 200,
+    "anchor": 1
+  },
+  {
+    "season": "winter",
+    "player": "B",
+    "club": "Cedar",
+    "entered": 100,
+    "due": 150,
+    "max_fee": 200,
+    "anchor": 0
+  },
+  {
+    "season": "winter",
+    "player": "C",
+    "club": "Birch",
+    "entered": 100,
+    "due": 150,
+    "max_fee": 200,
+    "anchor": 0
+  },
+  {
+    "season": "winter",
+    "player": "D",
+    "club": "Birch",
+    "entered": 100,
+    "due": 150,
+    "max_fee": 200,
+    "anchor": 0
+  },
+  {
+    "season": "winter",
+    "player": "E",
+    "club": "Cedar",
+    "entered": 100,
+    "due": 150,
+    "max_fee": 200,
+    "anchor": 0
+  },
+  {
+    "season": "winter",
+    "player": "H",
+    "club": "Birch",
+    "entered": 100,
+    "due": 150,
+    "max_fee": 200,
+    "anchor": 0
+  },
+  {
+    "season": "winter",
+    "player": "H2",
+    "club": "Birch",
+    "entered": 100,
+    "due": 150,
+    "max_fee": 200,
+    "anchor": 0
+  },
+  {
+    "season": "winter",
+    "player": "D2",
+    "club": "Cedar",
+    "entered": 100,
+    "due": 150,
+    "max_fee": 200,
+    "anchor": 0
+  }
+]

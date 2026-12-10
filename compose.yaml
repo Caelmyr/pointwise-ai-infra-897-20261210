@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports:
+      - "18930:8080"
+    volumes:
+      - scorebook:/desk/var
+volumes:
+  scorebook:

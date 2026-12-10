@@ -1,0 +1,70 @@
+{
+  "season": "winter",
+  "cards": [
+    {
+      "id": "S1",
+      "season": "winter",
+      "first": "A",
+      "second": "B",
+      "official": "Judge",
+      "kind": "rated",
+      "status": "accepted",
+      "played": 70,
+      "filed": 80,
+      "home": 1,
+      "away": 0
+    },
+    {
+      "id": "S2",
+      "season": "winter",
+      "first": "B",
+      "second": "C",
+      "official": "Judge",
+      "kind": "rated",
+      "status": "accepted",
+      "played": 71,
+      "filed": 81,
+      "home": 1,
+      "away": 0
+    },
+    {
+      "id": "S3",
+      "season": "winter",
+      "first": "C",
+      "second": "D",
+      "official": "Judge",
+      "kind": "rated",
+      "status": "accepted",
+      "played": 72,
+      "filed": 82,
+      "home": 1,
+      "away": 0
+    },
+    {
+      "id": "S4",
+      "season": "winter",
+      "first": "D",
+      "second": "A",
+      "official": "Judge",
+      "kind": "rated",
+      "status": "accepted",
+      "played": 73,
+      "filed": 83,
+      "home": 1,
+      "away": 0
+    },
+    {
+      "id": "Friendly",
+      "season": "winter",
+      "first": "C",
+      "second": "B",
+      "official": "Host",
+      "kind": "friendly",
+      "status": "accepted",
+      "played": 85,
+      "filed": 86,
+      "home": 1,
+      "away": 0
+    }
+  ]
+}
