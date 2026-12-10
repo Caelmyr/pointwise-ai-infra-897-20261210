@@ -1,5 +1,6 @@
 from .bridges import ChallengeDesk
 from .credentials import PermitDesk
+from .league import Review
 from .matchtables import Floor
 from .recordbook import Inspection, Recordbook
 from .roster import Roster
@@ -19,6 +20,7 @@ GET = {
     '/permits/scope': ('permits', 'compare_scope', 'season', 'hall', 'mode', '#at'),
     '/members/handover': ('roster', 'handover', 'season', 'club', '#cutoff'),
     '/members/reference': ('roster', 'reference', 'season'),
+    '/league/review': ('league', 'review', 'season', 'player', '#at'),
     '/scores/filings': ('scores', 'filing_book', 'season', '#first', '#last'),
     '/scores/player-cards': ('scores', 'player_cards', 'season', 'player', '#limit'),
     '/reports/balance': ('reports', 'score_balance', 'season', '#cutoff'),
@@ -56,7 +58,8 @@ def desks(db):
     trials = ChallengeDesk(db, roster, scores)
     permits = PermitDesk(db, roster, trials)
     return {'roster': roster, 'scores': scores, 'trials': trials, 'permits': permits,
-            'floor': Floor(db, roster, permits), 'reports': Standings(roster, scores), 'book': Inspection(db)}
+            'floor': Floor(db, roster, permits), 'reports': Standings(roster, scores),
+            'book': Inspection(db), 'league': Review(roster, scores, trials)}
 
 
 class Meet:

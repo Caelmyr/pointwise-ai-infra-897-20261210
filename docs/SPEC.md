@@ -24,6 +24,7 @@
 | 路径 | 参数 | 视图 |
 |---|---|---|
 | `/members/reference` | `season` | 当前赛事主办方核定的参考棋手。 |
+| `/league/review` | `season player at` | 报名证据核对：有效对手、到参考棋手的交手链、是否满足跨社积分桌及默认处置。 |
 | `/scores/evidence` | `season limit` | 截点前有效正式赛果与排除数量。 |
 | `/scores/player-cards` | `season player limit` | 从棋手本人角度整理的原始赛果。 |
 | `/reports/standings` | `season cutoff` | 个体胜负与得失分。用 `[分子, 分母]` 表示结果比例。 |
@@ -35,3 +36,7 @@
 | `/book/closeout` | `season hall start end` | 一段时间内真实入桌数、实收签注费用。 |
 
 `GET /routes` 枚举全部读写接口。HTTP 成功使用 200，未知记录或路径使用 404，表单不合规使用 400。CLI 成功输出 JSON 到标准输出，表单与数据错误以退出码 2 和标准错误报告。
+
+## 联赛流程
+
+`league` 子命令把核对到入桌串成一条流程：先按 `/league/review` 重放截点前有效正式赛果，要求棋手至少与两位不同对手交手且交手链连到参考棋手；证据足够时经既有柜台签发积分桌注（有已验收试局时引用试局并记入其费用）、排定赛桌并完成双人签到，证据不足时不写任何数据，只返回默认处置。处置顺序为 `ranked`（可直接签积分桌）、`await_trial`（试局已预约待验收）、`trial`（截止与预算仍允许预约试局）、`practice`（退回社内练习注）。

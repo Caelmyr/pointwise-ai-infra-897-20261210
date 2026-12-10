@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 
 from .http_gateway import serve
+from .league import seat_with_anchor
 from .meet import Meet
 from .probes import partitions, throughput
 from .specimens import ordinary
@@ -20,6 +21,12 @@ def commands():
     read.add_argument('path')
     read.add_argument('fields', nargs='*', metavar='key=value')
     sub.add_parser('demo', help='ordinary two-player seating in a disposable book')
+    league = sub.add_parser('league', help='review league evidence and seat the player with the reference')
+    league.add_argument('--season', default='winter')
+    league.add_argument('--player', required=True)
+    league.add_argument('--at', type=int, required=True)
+    league.add_argument('--hall', default='League')
+    league.add_argument('--board', default='L1')
     bench = sub.add_parser('bench', help='time an in-memory standings scan')
     bench.add_argument('--games', type=int, default=800)
     bench.add_argument('--rounds', type=int, default=5)
@@ -58,6 +65,8 @@ def perform(args):
     if args.command == 'serve':
         serve(meet, args.host, args.port)
         return None
+    if args.command == 'league':
+        return seat_with_anchor(meet, args.season, args.player, args.at, args.hall, args.board)
     if args.command == 'read':
         return meet.get(args.path, arguments(args.fields))
     with args.form.open(encoding='utf-8') as stream:
